@@ -1,0 +1,42 @@
+
+name: MOG Browser - Windows EXE Build
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Windows 64-bit Build
+    runs-on: windows-latest
+
+    steps:
+      - name: Kaynak kodu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Bağımlılıkları yükle
+        run: npm install
+
+      - name: Uygulamayı derle
+        run: npm run build --if-present
+
+      - name: Windows EXE oluştur
+        run: npx electron-builder --win --x64 --publish never --config.directories.output=release
+
+      - name: EXE dosyalarını yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: MOG-Browser-Windows-x64
+          path: release/*.exe
+          if-no-files-found: error
+          retention-days: 30
