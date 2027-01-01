@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --mog-primary: #8b5cf6;
+  --mog-accent: #a855f7;
+  --mog-bg: #080612;
+  --mog-surface: #110d22;
+  --mog-card: rgba(20, 15, 38, 0.72);
+  --mog-card-solid: #140f26;
+  --mog-border: rgba(139, 92, 246, 0.22);
+  --mog-text: #f8fafc;
+  --mog-text-muted: #94a3b8;
+  --mog-radius: 14px;
+  --mog-blur: 18px;
+  --mog-opacity: 0.76;
+  --mog-shadow: 0 14px 40px -12px rgba(0, 0, 0, 0.65);
+  --mog-font: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --mog-font-size: 13px;
+  --mog-anim-speed: 220ms;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--mog-font);
+  font-size: var(--mog-font-size);
+  background-color: var(--mog-bg);
+  color: var(--mog-text);
+}
+
+.mog-glass {
+  background: var(--mog-card);
+  backdrop-filter: blur(var(--mog-blur));
+  -webkit-backdrop-filter: blur(var(--mog-blur));
+  border: 1px solid var(--mog-border);
+  box-shadow: var(--mog-shadow);
+}
+
+.mog-surface {
+  background-color: var(--mog-surface);
+  border-color: var(--mog-border);
+}
+
+.mog-btn-primary {
+  background: linear-gradient(135deg, var(--mog-primary), var(--mog-accent));
+  color: #ffffff;
+  transition: all var(--mog-anim-speed) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mog-btn-primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -6px color-mix(in srgb, var(--mog-primary) 65%, transparent);
+}
+
+.mog-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.mog-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mog-scrollbar::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--mog-primary) 35%, transparent);
+  border-radius: 999px;
+}
+
+.mog-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--mog-primary) 65%, transparent);
+}
+
+.mog-no-animations * {
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+}
+
+@keyframes mogFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mog-animate-in {
+  animation: mogFadeIn var(--mog-anim-speed) ease-out forwards;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}

@@ -1,0 +1,38 @@
+appId: com.mogsoftware.browser
+productName: MOG Browser
+copyright: Copyright © 2026-2027 MOG Software
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - build/icon.png
+extraMetadata:
+  main: dist-electron/main.js
+  version: 2.0.0
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: build/icon.png
+  artifactName: mog-browser-${version}-${arch}-${target}.${ext}
+  requestedExecutionLevel: asInvoker
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: MOG Browser
+  uninstallDisplayName: MOG Browser
+  runAfterFinish: true
+  installerIcon: build/icon.png
+  uninstallerIcon: build/icon.png
+  language: 1055
+portable:
+  artifactName: mog-browser-${version}-portable-x64.exe
