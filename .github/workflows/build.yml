@@ -1,5 +1,5 @@
 
-name: MOG Browser - Windows EXE Build
+name: MOG Browser Windows Build
 
 on:
   push:
@@ -26,6 +26,9 @@ jobs:
 
       - name: Bağımlılıkları yükle
         run: npm install
+
+      - name: Electron ve Builder kur
+        run: npm install --no-save electron electron-builder
 
       - name: Uygulamayı derle
         run: npm run build --if-present
